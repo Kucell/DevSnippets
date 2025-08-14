@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>响应式表格模板</title>
+    <style>
+        /* 基础样式 */
+        .responsive-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        .responsive-table th,
+        .responsive-table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .responsive-table th {
+            background-color: #f8f9fa;
+            font-weight: 600;
+            color: #495057;
+        }
+
+        .responsive-table tr:hover {
+            background-color: #f8f9fa;
+        }
+
+        /* 响应式设计 */
+        @media screen and (max-width: 768px) {
+            .responsive-table {
+                display: block;
+                overflow-x: auto;
+                white-space: nowrap;
+            }
+            
+            .responsive-table th,
+            .responsive-table td {
+                min-width: 120px;
+            }
+        }
+
+        /* 移动端优化 */
+        @media screen and (max-width: 480px) {
+            .responsive-table {
+                font-size: 14px;
+            }
+            
+            .responsive-table th,
+            .responsive-table td {
+                padding: 8px;
+                min-width: 100px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>响应式表格示例</h1>
+    
+    <table class="responsive-table">
+        <thead>
+            <tr>
+                <th>姓名</th>
+                <th>职位</th>
+                <th>部门</th>
+                <th>入职时间</th>
+                <th>状态</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>张三</td>
+                <td>前端工程师</td>
+                <td>技术部</td>
+                <td>2023-01-15</td>
+                <td>在职</td>
+            </tr>
+            <tr>
+                <td>李四</td>
+                <td>产品经理</td>
+                <td>产品部</td>
+                <td>2022-08-20</td>
+                <td>在职</td>
+            </tr>
+            <tr>
+                <td>王五</td>
+                <td>UI设计师</td>
+                <td>设计部</td>
+                <td>2023-03-10</td>
+                <td>在职</td>
+            </tr>
+            <tr>
+                <td>赵六</td>
+                <td>后端工程师</td>
+                <td>技术部</td>
+                <td>2022-11-05</td>
+                <td>在职</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>使用说明</h2>
+    <ul>
+        <li>此表格在桌面端正常显示</li>
+        <li>在平板端会显示横向滚动条</li>
+        <li>在手机端会优化字体大小和间距</li>
+        <li>支持悬停效果和响应式布局</li>
+    </ul>
+
+    <script>
+        // 添加排序功能
+        document.querySelectorAll('.responsive-table th').forEach(header => {
+            header.style.cursor = 'pointer';
+            header.addEventListener('click', () => {
+                const table = header.closest('table');
+                const tbody = table.querySelector('tbody');
+                const rows = Array.from(tbody.querySelectorAll('tr'));
+                const columnIndex = Array.from(header.parentElement.children).indexOf(header);
+                
+                rows.sort((a, b) => {
+                    const aText = a.children[columnIndex].textContent;
+                    const bText = b.children[columnIndex].textContent;
+                    return aText.localeCompare(bText, 'zh-CN');
+                });
+                
+                rows.forEach(row => tbody.appendChild(row));
+            });
+        });
+    </script>
+</body>
+</html>

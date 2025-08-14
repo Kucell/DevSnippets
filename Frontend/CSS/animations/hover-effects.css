@@ -1,0 +1,211 @@
+/* ===== CSS悬停效果动画集合 ===== */
+
+/* 基础悬停效果 */
+.hover-scale {
+    transition: transform 0.3s ease;
+}
+
+.hover-scale:hover {
+    transform: scale(1.05);
+}
+
+.hover-lift {
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.hover-lift:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* 按钮悬停效果 */
+.btn-hover {
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    background: linear-gradient(45deg, #667eea, #764ba2);
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.btn-hover::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(45deg, #764ba2, #667eea);
+    transition: left 0.3s ease;
+}
+
+.btn-hover:hover::before {
+    left: 0;
+}
+
+.btn-hover:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+}
+
+/* 卡片悬停效果 */
+.card-hover {
+    transition: all 0.3s ease;
+    border-radius: 12px;
+    overflow: hidden;
+    background: white;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.card-hover:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+/* 图片悬停效果 */
+.img-hover {
+    transition: all 0.3s ease;
+    overflow: hidden;
+}
+
+.img-hover img {
+    transition: transform 0.3s ease;
+}
+
+.img-hover:hover img {
+    transform: scale(1.1);
+}
+
+/* 链接悬停效果 */
+.link-hover {
+    position: relative;
+    text-decoration: none;
+    color: #333;
+    transition: color 0.3s ease;
+}
+
+.link-hover::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(45deg, #667eea, #764ba2);
+    transition: width 0.3s ease;
+}
+
+.link-hover:hover::after {
+    width: 100%;
+}
+
+.link-hover:hover {
+    color: #667eea;
+}
+
+/* 输入框悬停效果 */
+.input-hover {
+    transition: all 0.3s ease;
+    border: 2px solid #e1e5e9;
+    border-radius: 8px;
+    padding: 12px 16px;
+    outline: none;
+}
+
+.input-hover:focus,
+.input-hover:hover {
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+/* 图标悬停效果 */
+.icon-hover {
+    transition: all 0.3s ease;
+    display: inline-block;
+}
+
+.icon-hover:hover {
+    transform: rotate(360deg) scale(1.2);
+    color: #667eea;
+}
+
+/* 3D翻转效果 */
+.flip-hover {
+    perspective: 1000px;
+    height: 200px;
+}
+
+.flip-card {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.6s;
+    transform-style: preserve-3d;
+}
+
+.flip-hover:hover .flip-card {
+    transform: rotateY(180deg);
+}
+
+.flip-front,
+.flip-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+}
+
+.flip-front {
+    background: linear-gradient(45deg, #667eea, #764ba2);
+    color: white;
+}
+
+.flip-back {
+    background: linear-gradient(45deg, #764ba2, #667eea);
+    color: white;
+    transform: rotateY(180deg);
+}
+
+/* 脉冲效果 */
+.pulse-hover {
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+.pulse-hover:hover {
+    animation: none;
+    transform: scale(1.1);
+}
+
+/* 使用说明 */
+/*
+使用方法：
+1. 直接添加对应的CSS类到HTML元素
+2. 例如：<button class="btn-hover">悬停按钮</button>
+3. 可以组合多个效果类
+4. 所有效果都支持自定义颜色和尺寸
+
+自定义：
+- 修改CSS变量来改变颜色主题
+- 调整transition时间来改变动画速度
+- 修改transform值来改变动画幅度
+*/
